@@ -1,9 +1,10 @@
+import os
 from langchain_openai import ChatOpenAI
 
 model = ChatOpenAI(
     model="gpt-4o",
     temperature=0,
-    api_key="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"
+    api_key=os.environ["OPENAI_API_KEY"]
 )
 
 result = model.invoke("What is the capital of India?")

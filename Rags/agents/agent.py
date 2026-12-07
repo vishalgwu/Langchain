@@ -1,5 +1,5 @@
 import os
-os.environ["OPENAI_API_KEY"]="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"
+# Set OPENAI_API_KEY in your environment (see .env.example).
 
 from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
@@ -10,7 +10,7 @@ search_tool=DuckDuckGoSearchResults()
 @tool
 def weather_tool(city:str) -> str:
     """ This will return the weather of the city """
-    url = f'https://api.weatherstack.com/current?access_key=8d961077224d99c761cb60aab5ac75c3&query={city}'
+    url = f'https://api.weatherstack.com/current?access_key={os.environ["WEATHERSTACK_API_KEY"]}&query={city}'
 
 
     response = requests.get(url)
